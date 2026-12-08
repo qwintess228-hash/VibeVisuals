@@ -1,4 +1,4 @@
-name: Build VibeVisual 1.16.5 (32-Bit Windows 7 Compatible)
+name: Build VibeVisual 1.16.5
 
 on:
   push:
@@ -9,17 +9,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Java 8
+      - name: Setup Java 17 (for Gradle) and Java 8 (for Minecraft Forge)
         uses: actions/setup-java@v4
         with:
-          java-version: '8'
           distribution: 'temurin'
+          java-version: |
+            17
+            8
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 7.4.2
 
       - name: Build with Gradle
         run: gradle build --no-daemon
@@ -27,5 +31,5 @@ jobs:
       - name: Upload Mod Jar
         uses: actions/upload-artifact@v4
         with:
-          name: VibeVisual-1.16.5-x86-jar
+          name: VibeVisual-1.16.5-jar
           path: build/libs/*.jar
