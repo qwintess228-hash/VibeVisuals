@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+
+[[mods]]
+modId="vibevisual"
+version="1.0.0"
+displayName="VibeVisual (32-Bit Optimized)"
+description='''Легковесный кастомный интерфейс для Minecraft 1.16.5, оптимизированный для Windows 7 32-bit (x86).'''
+authors="VibeDev"
